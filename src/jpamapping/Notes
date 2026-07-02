@@ -1,0 +1,30 @@
+JPA mapping in Spring Boot translates your Java object model into a relational database schema
+using Object-Relational Mapping (ORM) annotations. Spring Boot uses Hibernate by default to implement
+the standard Java Persistence API (JPA) specification.
+
+
+
+                              Core Mapping Annotations
+                           -----------------------------
+
+These annotations link a single Java class directly to a database table.
+
+--> @Entity: Marks the class as a persistent database entity (Mandatory).
+--> @Table: Customizes the target database table parameters (e.g., name = "users").
+--> @Id: Defines the primary key field.
+--> @GeneratedValue: Configures the primary key generation strategy, such as GenerationType.IDENTITY.
+--> @Column: Customizes column settings like name, length, and nullability constraints.
+
+
+                           Crucial Mapping Configuration Parameters
+                        -----------------------------------------------
+
+--> cascade: Propagates entity state operations (like save, delete) automatically to associated child records.
+                Options include CascadeType.ALL, PERSIST, MERGE, and REMOVE.
+
+--> fetch: Controls when referenced data loads from the database
+    -> FetchType.LAZY: On-demand loading (Default for @OneToMany, @ManyToMany). Highly recommended for better performance.
+    -> FetchType.EAGER: Immediate loading alongside the parent query (Default for @ManyToOne, @OneToOne).
+
+--> orphanRemoval = true: Automatically deletes child entities from the database if they are fully
+                         decoupled/removed from the parent's collection.

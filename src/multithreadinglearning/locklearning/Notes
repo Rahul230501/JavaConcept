@@ -1,0 +1,21 @@
+--> Lock is a interface.
+--> It is implemented by ReentrantLock.
+
+package : java.util.concurrent.locks
+
+syntax: Lock lock = new ReentrantLock();
+
+
+Common Methods of Lock Interface
+
+lock()                  ---------------->	Acquires the lock(Similar as Synchronized)
+unlock()                ---------------->	Releases the lock
+tryLock()	            ---------------->   Tries to acquire lock without waiting
+tryLock(time, unit)     ---------------->	Waits for specified time
+lockInterruptibly()	    ---------------->   Acquires lock unless interrupted
+newCondition()	        ---------------->   Creates condition object
+
+
+Why Called “Reentrant”?
+
+A thread holding the lock can acquire it again without deadlock.

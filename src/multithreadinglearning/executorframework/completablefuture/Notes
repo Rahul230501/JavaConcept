@@ -1,0 +1,25 @@
+-->In completable we not need to create Executor using Executors.newThreadPool() CompletableFuture contain
+    a static method supplyAsync internally uses Executor(default ForkJoinExecutor) to perform you task.
+
+   supplyAsync() -> return value
+   runAsync() -> no return value
+ex--
+   CompletableFuture<Integer> completableFuture = CompletableFuture.supplyAsync(()->10);
+
+  --> we can also pass our own Executor
+ex--
+   CompletableFuture<Integer> completableFuture1 = CompletableFuture.supplyAsync(()->10, Executors.newScheduledThreadPool(2));
+
+
+  --> we can also apply .get() to get result but it still blocking as Future.
+ex--
+        String completeName = completableFutureFirstName.thenCombine(completableFutureLastName,(fn,ln)->fn+" "+ln).get();     // blocking
+        String completeName = completableFutureFirstName.thenCombine(completableFutureLastName,(fn,ln)->fn+" "+ln).join(); // blocking
+
+
+Advantage:
+    1. Chaining using
+           thenAccept() --> Transform
+           thenApply()  --> Consume
+           thenRun()
+           thenCombine()
